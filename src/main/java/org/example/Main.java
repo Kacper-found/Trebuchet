@@ -7,7 +7,7 @@ import java.nio.file.Paths;
 public class Main {
 
     public static void main(String[] args) {
-        String sciezkaPliku = "2023_1_input.txt";
+        String sciezkaPliku = "C:\\Users\\Egzamin\\Documents\\KacperZ\\zadanie\\untitled\\src\\main\\resources\\2023_1_input.txt";
         try {
             String wejscie = new String(Files.readAllBytes(Paths.get(sciezkaPliku)));
 
