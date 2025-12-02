@@ -1,15 +1,27 @@
 package org.example;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 public class Main {
 
     public static void main(String[] args) {
-        String wejscie = "1abc2\npqr3stu8vwx\na1b2c3d4e5f\ntreb7uchet";
-        int suma = obliczSumeWartosciKalibracyjnych(wejscie);
-        System.out.println("Suma wszystkich wartości kalibracyjnych wynosi: " + suma);
+        String sciezkaPliku = "2023_1_input.txt";
+        try {
+            String wejscie = new String(Files.readAllBytes(Paths.get(sciezkaPliku)));
+
+            int suma = obliczSumeWartosciKalibracyjnych(wejscie);
+            System.out.println("Suma wszystkich wartości kalibracyjnych wynosi: " + suma);
+        } catch (IOException e) {
+            System.err.println("Błąd przy odczycie pliku: " + e.getMessage());
+        }
     }
+
     public static String[] podzielNaLinie(String wejscie) {
-        return wejscie.split("\n");
+        return wejscie.split("\r?\n");
     }
+
     public static int obliczWartoscKalibracyjna(String linia) {
         int pierwszaCyfra = 0;
         int ostatniaCyfra = 0;
@@ -26,6 +38,7 @@ public class Main {
 
         return pierwszaCyfra * 10 + ostatniaCyfra;
     }
+
     public static int obliczSumeWartosciKalibracyjnych(String wejscie) {
         String[] linie = podzielNaLinie(wejscie);
         int calkowitaSuma = 0;
